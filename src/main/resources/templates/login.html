@@ -17,7 +17,7 @@
             <input type="password" id="password" name="password" required />
             <button type="submit" class="btn-login">Login</button>
         </form>
-
+        <a th:href="@{/registrasi}" class="btn-registrasi">Create User</a>
         <p th:if="${errorMsg}" th:text="${errorMsg}" style="color:red;"></p>
     </div>
 </body>

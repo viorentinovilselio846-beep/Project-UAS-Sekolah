@@ -48,4 +48,27 @@ body {
 .btn-login:hover {
     background: rgb(0, 86, 179);
 }
+
+.btn-registrasi {
+    width: 54%;
+    margin-left: 20%;
+    margin-top: 10px;
+    padding: 10px;
+    background: rgb(30, 198, 0);
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+
+}
+
+.btn-registrasi:hover {
+    background: rgb(22, 149, 0);
+}
+
+
         
