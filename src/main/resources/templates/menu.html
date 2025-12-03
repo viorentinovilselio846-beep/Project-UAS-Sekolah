@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" th:href="@{/css/menu.css}" />
+    <title>Menu Utama</title>
+</head>
+<body>
+    <div class="menu-box">
+        <h2>Pilih Menu</h2>
+
+        <form action="/guru" method="get">
+            <button class="menu-btn">Input Guru</button>
+        </form>
+
+        <form action="/staff" method="get">
+            <button class="menu-btn">Input Staff</button>
+        </form>
+
+        <form action="/siswa" method="get">
+            <button class="menu-btn">Input Siswa</button>
+        </form>
+    </div>
+</body>
+</html>

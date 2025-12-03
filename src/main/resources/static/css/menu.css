@@ -1,0 +1,37 @@
+ body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: rgb(240, 240, 240);
+    font-family: Arial, sans-serif;
+}
+
+.menu-box {
+    background: white;
+    padding: 40px;
+    width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 25px;
+}
+
+.menu-btn {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+    background: rgb(0, 123, 255);
+    color: white;
+}
+
+.menu-btn:hover {
+    background: rgb(0, 86, 179);
+}

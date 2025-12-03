@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Staff Page</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/sekolah.css}" />
+</head>
+<body>
+        <div class="navbar">
+        <a th:href="@{/menu}" class="menu">Menu</a>
+        <a th:href="@{/logout}" class="logout">Logout</a>
+        </div>
+
+    <div class="first-box">
+        <h2>Staff List</h2>
+                <div th:if="${pesanBayar}">
+    <h3 style="color: green;" th:text="${pesanBayar}"></h3>
+</div>
+        <table class="styled-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>ID</th>
+                    <th>Nama</th>
+                    <th>Posisi</th>
+                    <th>Gaji</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody th:each="d, no : ${staffList}">
+                <tr th:onclick="|window.location='/staff/${d.id}'|">
+                    <td th:text="${no.count}"></td>
+                    <td th:text="${d.id}"></td>
+                    <td th:text="${d.nama}"></td>
+                    <td th:text="${d.posisi}"></td>
+                    <td th:text="${d.salary}"></td>
+                    <td><a th:href="@{/staff/bayar/{id}(id=${d.id})}" class="bayar-btn">Bayar</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="second-box">
+        <div id="feedback-form">
+            <h2 class="header">Form Staff</h2>
+
+            <form th:action="@{/staff/submit/{id}(id=${staffRec?.id})}"
+                  method="post" th:object="${staffInfo}" class="form-group">
+
+                <label for="id" class="form-label">ID</label>
+                <input type="number" id="id" name="id" th:value="${staffRec != null} ? ${staffRec.id}: '0'" readonly/>
+
+                <label for="nama" class="form-label">Nama</label>
+                <input type="text" id="nama" name="nama" th:value="${staffRec?.nama}" required/>
+
+                <label for="posisi" class="form-label">Posisi</label>
+                <input type="text" id="posisi" name="posisi" th:value="${staffRec?.posisi}" required/>
+
+                <label for="salary" class="form-label">Gaji</label>
+                <input type="number" id="salary" name="salary" th:value="${staffRec?.salary}" required/>
+
+                <button type="submit" class="btn btn-primary" name="add">Add</button>
+                <button type="submit" class="btn btn-primary" name="edit">Edit</button>
+                <button type="submit" class="btn btn-primary" name="delete"
+                    th:data-confirm-delete="|Hapus staff dengan ID ${staffRec?.id}?|"
+                    onclick="if (!confirm(this.getAttribute('data-confirm-delete'))) return false">Delete
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
